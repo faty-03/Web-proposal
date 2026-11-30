@@ -18,7 +18,7 @@ Short answers for the below questions suffice. If you want to alter your plan fo
 
 #### What have you done for your project so far?
 
-I have finished the planning and design stage of StockSim. I wrote a full requirement specification(features, business rules, data model, tech stack), defined the MVP (register, log in , search a stock, buy and sell with $10,0000 virtual cash , basic portfolio), and made mockups of the five MVP screens. , 
+I have finished the planning and design stage of StockSim. I wrote a full requirement specification(features, business rules, data model, tech stack), defined the MVP (register, log in , search a stock, buy and sell with $10,0000 virtual cash , basic portfolio), and made mockups of the five MVP screens.
 
 
 #### What have you not done for your project yet?
