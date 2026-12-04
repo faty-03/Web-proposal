@@ -1,0 +1,57 @@
+classDiagram
+    class User {
+        +int user_id
+        +string username
+        +string email
+        +string password_hash
+        +float cash_balance
+        +register()
+        +login()
+        +update_balance(amount)
+        +get_portfolio_value() float
+    }
+
+    class PortfolioItem {
+        +int holding_id
+        +int user_id
+        +string ticker_symbol
+        +int quantity
+        +float average_buy_price
+        +calculate_current_value(current_price) float
+        +calculate_gain_loss(current_price) float
+    }
+
+    class Transaction {
+        +int transaction_id
+        +int user_id
+        +string ticker_symbol
+        +string transaction_type
+        +int shares
+        +float price_per_share
+        +datetime timestamp
+        +execute_buy()
+        +execute_sell()
+        +get_total_amount() float
+    }
+
+    class Stock {
+        +string symbol
+        +string company_name
+        +float current_price
+        +datetime last_updated
+        +is_price_stale() bool
+    }
+
+    class MarketDataService {
+        +string api_key
+        +string base_url
+        +get_quote(symbol) Stock
+        +search_ticker(query) List~Stock~
+        +get_historical_prices(symbol, period) List
+    }
+
+    User "1" --> "0..*" PortfolioItem : owns
+    User "1" --> "0..*" Transaction : executes
+    PortfolioItem "0..*" --> "1" Stock : tracks
+    Transaction "0..*" --> "1" Stock : references
+    MarketDataService ..> Stock : fetches / creates
