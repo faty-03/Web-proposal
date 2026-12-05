@@ -1,1 +1,7 @@
-proposal (2).md
+.venv/
+__pycache__/
+*.pyc
+instance/
+*.db
+.DS_Store
+.env
