@@ -1,0 +1,36 @@
+stocksim/
+├── app/
+│   ├── __init__.py              # Application factory (initializes Flask, SQLAlchemy, LoginManager)
+│   ├── models.py                # SQLAlchemy models (User, PortfolioItem, Transaction)
+│   ├── forms.py                 # WTForms for registration, login, and buy/sell orders
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── market_api.py        # MarketDataService (fetches quotes & historical data)
+│   │   └── trading_service.py   # Business logic for executing buys/sells & updating balances
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── auth.py              # Blueprint: /register, /login, /logout
+│   │   ├── dashboard.py         # Blueprint: / (portfolio summary, holdings, net worth)
+│   │   └── market.py            # Blueprint: /search, /stock/<symbol>, /trade
+│   ├── static/
+│   │   ├── css/
+│   │   │   └── style.css        # Custom styling
+│   │   └── js/
+│   │       └── charts.js        # Price history & portfolio charts (e.g., Chart.js)
+│   └── templates/
+│       ├── base.html            # Shared navbar (displays current virtual cash balance)
+│       ├── auth/
+│       │   ├── login.html
+│       │   └── register.html
+│       ├── dashboard/
+│       │   └── index.html       # Portfolio holdings & transaction history
+│       └── market/
+│           └── stock_detail.html # Live quote, chart, and buy/sell form
+├── tests/
+│   ├── test_models.py           # Unit tests for portfolio math & balance checks
+│   └── test_trading.py          # Mocked tests for buy/sell execution
+├── .env                         # Secret key, database URL, financial API key (ignored by Git)
+├── .gitignore
+├── config.py                    # Development, Testing, and Production configs
+├── requirements.txt             # Flask, Flask-SQLAlchemy, Flask-Login, requests, python-dotenv
+└── run.py                       # Entry point to run the development server
