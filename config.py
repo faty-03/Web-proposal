@@ -1,10 +1,12 @@
 import os
-from dotenv import load_dotenv
 
-load_dotenv()
 
 class Config:
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key-change-in-prod'
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or 'sqlite:///stocksim.db'
+    SECRET_KEY = os.environ.get("SECRET_KEY") or os.urandom(24).hex()
+    SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL") or "sqlite:///stocksim.db"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    MARKET_API_KEY = os.environ.get('MARKET_API_KEY')
+
+    # Harden session cookies
+    SESSION_COOKIE_HTTPONLY = True      # Blocks JavaScript from reading session cookies (XSS protection)
+    SESSION_COOKIE_SAMESITE = "Lax"     # Protects against cross-site request forgery
+    REMEMBER_COOKIE_HTTPONLY = True
