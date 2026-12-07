@@ -36,7 +36,7 @@
                     <p class="text-muted">
                         You currently own: <strong>{{ holding.quantity if holding else 0 }} shares</strong>
                     </p>
-                    <form action="{{ url_for('market.trade', symbol=stock.symbol) }}" method="POST">
+                    <form action="{{ url_for('market.stock_detail', symbol=stock.symbol) }}" method="POST">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <div class="mb-3">
                             <label class="form-label">Number of Shares</label>
@@ -44,8 +44,7 @@
                         </div>
                         <div class="d-flex gap-2">
                             <button type="submit" name="action" value="BUY" class="btn btn-success w-50">Buy</button>
-                            <button type="submit" name="action" value="SELL" class="btn btn-danger w-50" {% if not holding %}disabled{% endif %}>Sell</button>
-                        </div>
+                            <button type="submit" name="action" value="SELL" class="btn btn-danger w-50">Sell</button>                        </div>
                     </form>
                 </div>
             </div>
