@@ -13,5 +13,6 @@ I built StockSim using Python and Flask so beginners can practice buying stocks 
 - Template & Chart Error: Passing price history and data into Chart.js caused syntax and JSON errors until I formatted it with 'tojson' and made sure the route always sent a fallback list.
 - Takeaway: Debugging 'BuildError' messages and connecting HTML forms to SQLite taught me how all the pieces of a Flask app actually talk to each other-and how important it is to test every button after making changes. 
 - Using AI as A Learning Tool:  I used AI as a coding assistant to help troubleshoot bugs(like fixing route mismatches and Chart.js data formatting), explain Flask concepts, and understand why certain errors were happening so I could fix them myself. 
+- Watching the CS50 Tracks 2019 - Web - Flask was also helpful. 
 
 
