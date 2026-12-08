@@ -1,7 +1,7 @@
 # StockSim - Flask Stock Trading Simulator 
 By: Faty Kebe (First year student at Temple majoring in cybersecurity, and this is my final project for my CIS 1051 class (2026))
 Repo: https://github.com/faty-03/Web-proposal/tree/main
-Demo Video: [[ didn't do the video yet,but working on it ]](https://youtu.be/6VqyJcHES5Y)
+Demo Video: (https://youtu.be/6VqyJcHES5Y)
 # What This Project Is
 I built StockSim using Python and Flask so beginners can practice buying stocks without risking real money. You can create an account, search real stock tickers, check a 1-month price chart, and make fake trades while watching your cash balance and portfolio update.
 # What I Used
